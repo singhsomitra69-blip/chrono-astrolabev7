@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chrono-Astrolabe v3 — Relativistic Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Welcome Overlay -->
+  <section id="welcome-screen" class="welcome-overlay" aria-label="Chrono-Astrolabe Welcome">
+    <div class="welcome-card">
+      <span class="hud-corner top-left" aria-hidden="true"></span>
+      <span class="hud-corner bottom-right" aria-hidden="true"></span>
+
+      <span class="folio-tag">FOLIO III // METRIC OBSERVATORY</span>
+      <h1 class="welcome-title">CHRONO-ASTROLABE</h1>
+      <p class="welcome-epigraph">
+        "Sculpt the manifold from empty coordinates, or step straight into calibrated relativistic orbits."
+      </p>
+
+      <div class="divider"></div>
+
+      <div class="welcome-actions">
+        <button id="enter-sim-btn" class="btn-cyber welcome-btn" type="button">
+          ENTER SANDBOX
+        </button>
+        <button id="open-presets-btn" class="btn-primary welcome-btn" type="button">
+          PRE-DESIGNED SIMULATIONS
+        </button>
+      </div>
+
+      <div class="welcome-meta">
+        <span>SANDBOX ARSENAL</span>
+        <span>•</span>
+        <span>6 PRESETS</span>
+        <span>•</span>
+        <span>∞ METRIC GRID</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Observatory Workspace -->
+  <main class="simulation-area">
+    <canvas id="sim-canvas" aria-label="Spacetime simulation canvas"></canvas>
+
+    <!-- Top-Left Drawer Trigger -->
+    <button id="menu-trigger-btn" class="menu-trigger-tab" type="button" aria-label="Open presets and controls">
+      <span class="trigger-icon">◈</span>
+      <span>MENU // PRESETS</span>
+    </button>
+
+    <!-- Top-Right Mode & Transport Strip -->
+    <div class="active-mode-badge" id="active-mode-badge">SANDBOX // FREE MANIFOLD</div>
+
+    <div class="hud-transport" aria-label="Simulation transport controls">
+      <button id="play-pause-btn" class="hud-chip" type="button" aria-pressed="false">PAUSE</button>
+      <button id="undo-btn" class="hud-chip" type="button">UNDO</button>
+      <button id="audio-toggle-btn" class="hud-chip" type="button" aria-pressed="false">AUDIO</button>
+      <button id="inspector-toggle-btn" class="hud-chip" type="button" aria-expanded="true">INSPECTOR</button>
+    </div>
+
+    <!-- Slide-Out Preset & Physics Drawer -->
+    <aside id="unified-drawer" class="unified-drawer" aria-hidden="true" aria-label="Presets and controls">
+      <div class="drawer-header">
+        <div>
+          <span class="folio-tag">CALIBRATED ARCHIVE</span>
+          <h2>SIMULATION SUITE</h2>
+        </div>
+        <button id="close-drawer-btn" class="close-btn" type="button" aria-label="Close drawer">✕</button>
+      </div>
+
+      <p id="mode-desc" class="epigraph">
+        Two stellar wells locked in mutual orbit, radiating ripples across spacetime.
+      </p>
+
+      <div class="divider"></div>
+
+      <h3 class="section-heading">PRE-DESIGNED SIMULATIONS</h3>
+      <div class="preset-list" role="tablist">
+        <button class="mode-tab active" data-mode="binary" type="button">I. BINARY WAVES</button>
+        <button class="mode-tab" data-mode="accretion" type="button">II. ROCHE TRANSFER</button>
+        <button class="mode-tab" data-mode="slingshot" type="button">III. HYPERBOLIC FLYBY</button>
+        <button class="mode-tab" data-mode="threebody" type="button">IV. THREE-BODY CHAOS</button>
+        <button class="mode-tab" data-mode="blackhole" type="button">V. SCHWARZSCHILD HOLE</button>
+        <button class="mode-tab" data-mode="kerrdisk" type="button">VI. KERR &amp; DISK</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="button-row">
+        <button id="launch-btn" class="btn-cyber" type="button">LAUNCH PROBE</button>
+        <button id="reset-btn" class="btn-secondary" type="button">RESET</button>
+      </div>
+
+      <button id="back-welcome-btn" class="btn-ghost" type="button">RETURN TO MAIN MENU</button>
+    </aside>
+
+    <!-- Right Inspector Rail -->
+    <aside id="inspector-rail" class="inspector-rail" aria-label="Target inspector">
+      <span class="hud-corner top-left" aria-hidden="true"></span>
+      <span class="hud-corner bottom-right" aria-hidden="true"></span>
+
+      <div class="inspector-header">
+        <span class="folio-tag">TELEMETRY</span>
+        <h2>TARGET INSPECTOR</h2>
+      </div>
+
+      <div class="control-group">
+        <label for="mass-slider">
+          <span>MASS SCALE</span>
+          <span id="mass-val" class="readout">150</span>
+        </label>
+        <input id="mass-slider" type="range" min="40" max="320" step="5" value="150" />
+      </div>
+
+      <div class="control-group">
+        <label for="spin-slider">
+          <span>SPIN (a/M)</span>
+          <span id="spin-val" class="readout">0.00</span>
+        </label>
+        <input id="spin-slider" type="range" min="0" max="0.99" step="0.01" value="0" />
+      </div>
+
+      <div class="control-group">
+        <label for="speed-slider">
+          <span>PROBE SPEED</span>
+          <span id="speed-val" class="readout">1.0</span>
+        </label>
+        <input id="speed-slider" type="range" min="0.2" max="2.2" step="0.1" value="1.0" />
+      </div>
+
+      <div class="telemetry-box">
+        <div class="telemetry-row">
+          <span>BODIES</span>
+          <span id="body-count" class="telemetry-val">0 STARS / 0 PROBES</span>
+        </div>
+        <div class="telemetry-row">
+          <span>DILATION</span>
+          <span id="dilation-readout" class="telemetry-val">1.00x CLOCK</span>
+        </div>
+        <div class="telemetry-row">
+          <span>ESCAPE</span>
+          <span id="escape-readout" class="telemetry-val">1.00 v/c</span>
+        </div>
+        <div class="telemetry-row">
+          <span>ZOOM</span>
+          <span id="zoom-readout" class="telemetry-val">1.00x</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Cosmic Arsenal Dock (Blank Slots Ready for Future Population) -->
+    <section id="arsenal-dock" class="arsenal-dock" aria-label="Cosmic Arsenal">
+      <div class="arsenal-header">
+        <span class="section-heading">COSMIC ARSENAL</span>
+        <div class="arsenal-tabs" role="tablist">
+          <button class="arsenal-tab active" data-cat="planets" type="button">PLANETS</button>
+          <button class="arsenal-tab" data-cat="stars" type="button">STARS</button>
+          <button class="arsenal-tab" data-cat="remnants" type="button">REMNANTS</button>
+          <button class="arsenal-tab" data-cat="giants" type="button">COSMIC GIANTS</button>
+          <button class="arsenal-tab" data-cat="hazards" type="button">HAZARDS</button>
+        </div>
+      </div>
+
+      <!-- Intentionally blank slot grid; no bodies or cards added yet -->
+      <div id="arsenal-slots" class="arsenal-slots" data-empty="true" aria-live="polite">
+        <div class="arsenal-slot empty-slot" aria-hidden="true"></div>
+        <div class="arsenal-slot empty-slot" aria-hidden="true"></div>
+        <div class="arsenal-slot empty-slot" aria-hidden="true"></div>
+        <div class="arsenal-slot empty-slot" aria-hidden="true"></div>
+        <div class="arsenal-slot empty-slot" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
